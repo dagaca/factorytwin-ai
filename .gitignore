@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Developer machine, secrets and large local weights
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+models/
+*.gguf
+*.part
+*.tmp
+
+# Node tools
+node_modules/
+npm-debug.log*
+
+# Browser test artifacts and local credentials
+artifacts/
+*.pem
+*.key

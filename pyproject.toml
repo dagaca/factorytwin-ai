@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factorytwin-ai"
+version = "1.6.1"
+description = "Evidence-aware industrial digital twin and anomaly investigation"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "scikit-learn==1.8.0",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "langgraph==1.3.6",
+]
+
+[project.optional-dependencies]
+local-llm = ["llama-cpp-python>=0.3.38,<0.4"]
+dev = ["httpx>=0.27,<1", "ruff==0.11.13"]
+browser = ["playwright>=1.51,<2"]
+
+[project.scripts]
+factorytwin = "factorytwin.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+factorytwin = ["web/*.html", "web/*.css", "web/*.js", "web/*.woff2", "hybrid_web/*.html", "hybrid_web/*.css", "hybrid_web/*.js"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100

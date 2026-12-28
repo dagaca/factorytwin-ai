@@ -1,0 +1,21 @@
+{
+  "name": "factorytwin-ai",
+  "version": "1.6.1",
+  "private": true,
+  "description": "Offline-capable interactive 3D factory digital twin",
+  "scripts": {
+    "build:3d": "esbuild frontend/src/scene3d.js --bundle --minify --format=iife --global-name=FactoryTwinScene --outfile=src/factorytwin/web/scene3d.bundle.js --legal-comments=inline",
+    "test:ui": "node tests/dashboard.test.cjs",
+    "build:assets": "node frontend/build-assets.cjs && npm run build:3d",
+    "build:hybrid": "esbuild frontend/src/hybrid3d.js --bundle --minify --format=iife --global-name=HybridScene --outfile=src/factorytwin/hybrid_web/scene.bundle.js --legal-comments=inline"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "prettier": "3.6.2"
+  },
+  "type": "module"
+}
