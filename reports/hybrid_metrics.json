@@ -1,0 +1,197 @@
+{
+  "source_rows": 219893,
+  "cycles": 2773,
+  "seed": 42,
+  "source_model": {
+    "isolation_forest": {
+      "precision": 0.004,
+      "recall": 0.025,
+      "f1": 0.006,
+      "average_precision": 0.018,
+      "confusion": [
+        [
+          2510,
+          558
+        ],
+        [
+          78,
+          2
+        ]
+      ],
+      "alerts": 560
+    },
+    "random_forest": {
+      "precision": 0.536,
+      "recall": 0.938,
+      "f1": 0.682,
+      "average_precision": 0.898,
+      "confusion": [
+        [
+          3003,
+          65
+        ],
+        [
+          5,
+          75
+        ]
+      ],
+      "alerts": 140
+    }
+  },
+  "synthetic_model": {
+    "algorithm": "random_forest",
+    "train": 1765,
+    "normal_train": 1587,
+    "calibration": 173,
+    "test": 817,
+    "positives": 84,
+    "flags": 84,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "comparison": {
+      "algorithm": "isolation_forest",
+      "threshold": 0.5429822264902554,
+      "test": 817,
+      "positives": 84,
+      "flags": 44,
+      "precision": 0.6818181818181818,
+      "recall": 0.35714285714285715,
+      "f1": 0.46875
+    },
+    "baseline": [
+      8.487,
+      3.377,
+      5.096,
+      170.29,
+      0.0,
+      2.097,
+      57.85,
+      4.863,
+      -0.05,
+      1.0
+    ],
+    "seed": 42
+  },
+  "signals": [
+    "C1",
+    "LS1",
+    "C2",
+    "LS2",
+    "C3",
+    "LS3",
+    "C4",
+    "LS4",
+    "C5",
+    "LS5",
+    "C6",
+    "LS6",
+    "TS1",
+    "BS1",
+    "ES1",
+    "RS1",
+    "EA1",
+    "BA1",
+    "VA1",
+    "S1",
+    "TS2",
+    "BS2",
+    "ES2",
+    "RS2",
+    "EA2",
+    "BA2",
+    "VA2",
+    "S2"
+  ],
+  "assets": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "J1",
+    "J2"
+  ],
+  "source_md5": "eb4bb9920e84993047e37514a48897ad",
+  "provenance": "EnAS original sensor snapshots and inferred route; synthetic downstream only.",
+  "feature_keys": [
+    "robotTime",
+    "transferTime",
+    "packTime",
+    "sealTemperature",
+    "packWait",
+    "robotCurrent",
+    "vacuumMin",
+    "sealPressure",
+    "weightDeviation",
+    "labelRead"
+  ],
+  "feature_assets": [
+    "R1",
+    "OUT-01",
+    "PKG-01",
+    "PKG-01",
+    "PKG-01",
+    "R1",
+    "R1",
+    "PKG-01",
+    "PKG-01",
+    "PKG-01"
+  ],
+  "quality_limits": {
+    "temperature": [
+      165,
+      175
+    ],
+    "seal_pressure": [
+      4.2,
+      5.4
+    ],
+    "weight_tolerance_g": 7
+  },
+  "target_rate": 105,
+  "telemetry_rows": 59259,
+  "documentation": {
+    "date_from": "2020-09-23",
+    "date_to": "2021-02-02",
+    "recording_days": 13,
+    "signal_count": 28,
+    "source_windows": 12081,
+    "source_train": 8051,
+    "source_calibration": 882,
+    "source_test": 3148,
+    "source_test_errors": 80,
+    "calibration_start": "2021-01-22",
+    "test_start": "2021-02-01",
+    "synthetic_events": 27730,
+    "quality_records": 2773,
+    "quality_holds": 107,
+    "stop_records": 173,
+    "work_orders": 80,
+    "real_example": {
+      "time": "2020-09-23 10:48:12.032929",
+      "C3": 1,
+      "LS3": 1,
+      "VA1": 0,
+      "PV": 2
+    },
+    "synthetic_example": {
+      "barcode": "FT202009230043",
+      "work_order": "WO-20200923-A-001",
+      "variant": 2,
+      "weight": 385.7,
+      "weight_target": 385,
+      "temperature": 171.15,
+      "seal_pressure": 4.913,
+      "label_ok": false,
+      "quality_reasons": [
+        "label_error"
+      ],
+      "hold": true
+    },
+    "source_link": "https://doi.org/10.5281/zenodo.4742256",
+    "provenance": "Real observations and synthetic scenario records remain separate."
+  }
+}
