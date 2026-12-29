@@ -33,7 +33,7 @@ const text = {
       "Veri setinde sıcaklık, enerji, OEE veya fiziksel arıza nedeni yoktur. Motor kapalı sinyali tek başına duruş anlamına gelmez.",
     tech: "Model ve veri kaynağı (teknik detay)",
     footer:
-      "Portföy prototipi · Gerçek fiziksel eğitim hattı kayıtlarının geçmiş zamanlı tekrarı · Tesis kontrolü yapmaz.",
+      "Dijital ikiz uygulaması · Gerçek fiziksel eğitim hattı kayıtlarının geçmiş zamanlı tekrarı · Tesis kontrolü yapmaz.",
     method:
       "Modeller sadece sensör/aktüatör durumları, geçiş sayıları ve kayıt yoğunluğu ile çalışır. Eğitim: 22 Ocak öncesi; eşik: 22–27 Ocak; test: 1–2 Şubat. Operatör işaretleri modele giriş olarak verilmez. Isolation Forest kıyas modelidir; zayıf test sonucu nedeniyle ana ekranda uyarı üretmez. İzolasyon Ormanı normal işaretsiz eğitim aralıklarını, Random Forest etiketli eğitim aralıklarını kullanır.",
     conveyor: "Konveyör",
@@ -134,7 +134,7 @@ const text = {
       "Temperature, energy, OEE and physical root causes are not available. A motor OFF signal alone is not a stoppage.",
     tech: "Models and data source (technical details)",
     footer:
-      "Portfolio prototype · Historical replay of a physical teaching line · No plant control.",
+      "Digital twin demonstrator · Historical replay of a physical teaching line · No plant control.",
     method:
       "Inputs are sensor/actuator states, transition counts and record density. Training: before 22 January; calibration: 22–27 January; test: 1–2 February. Operator labels are not model inputs. Isolation Forest is a comparison model, excluded from operator alerts because of its poor test performance. Isolation Forest learns from unmarked training windows; Random Forest uses labelled training windows.",
     conveyor: "Conveyor",
