@@ -8,7 +8,7 @@ A bilingual manufacturing operations dashboard that combines a real industrial a
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-3D-222222?logo=threedotjs)
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-087f73)](https://doi.org/10.5281/zenodo.4742256)
-![Version](https://img.shields.io/badge/Release-1.6.1-155e75)
+![Version](https://img.shields.io/badge/Version-1.6.1-155e75)
 
 [Product demo](#product-demo) · [Quick start](#quick-start) · [Features](#features) · [Architecture](#architecture) · [Model evaluation](#model-evaluation) · [Türkçe kılavuz](docs/README_TR.md)
 
@@ -51,6 +51,8 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 factorytwin serve
 ```
+
+If you already downloaded a ZIP, extract it, open a terminal in the directory containing `pyproject.toml`, and start at `python3 -m venv .venv` (skip the clone and change-directory commands).
 
 Open **http://127.0.0.1:8501/hybrid**. Try barcode `FT202102020002` in the search box, switch languages, or open Docs. Stop the server with Ctrl+C.
 
