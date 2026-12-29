@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FactoryTwin AI | EnAS</title>
+    <style>
+      __CSS__
+    </style>
+  </head>
+  <body>
+    <header class="app-sidebar">
+      <div class="brand">
+        <span class="logo"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <path
+              d="m3 7.5 9 5 9-5M12 12.5v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            /></svg
+        ></span>
+        <div><strong>FactoryTwin</strong><small>AI · EnAS</small></div>
+      </div>
+      <div class="workspace-label" data-t="workspaceLabel"></div>
+      <div class="site-block">
+        <span class="site-symbol">E</span>
+        <div><b>EnAS</b><span data-t="siteLabel"></span></div>
+      </div>
+      <nav class="nav">
+        <button
+          id="navOverview"
+          class="active"
+          data-action="go"
+          data-value="overview"
+        >
+          <svg viewBox="0 0 22 22" aria-hidden="true">
+            <path
+              d="M3 3h7v7H3zM12 3h7v7h-7zM3 12h7v7H3zM12 12h7v7h-7z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            /></svg
+          ><span data-t="overview"></span>
+        </button>
+        <button id="navAlarms" data-action="go" data-value="alarms">
+          <svg viewBox="0 0 22 22" aria-hidden="true">
+            <path
+              d="M11 3 20 18H2ZM11 8v4m0 2.6v.7"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.8"
+            /></svg
+          ><span data-t="alarms"></span
+          ><span
+            class="navcount"
+            id="navCount"
+            aria-label="Daily records"
+          ></span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="sidebar-status"></span><span data-t="replayShort"></span>
+        </div>
+        <div class="sidebar-note subtle" data-t="historicalNote"></div>
+        <div class="lang">
+          <button id="tr" data-action="setLang" data-value="tr">TR</button
+          ><button id="en" data-action="setLang" data-value="en">EN</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1 id="pageTitle" data-t="title"></h1>
+          <p id="pageSubtitle" data-t="subtitle"></p>
+        </div>
+        <div class="top-meta">
+          <span class="tag"><i></i> <span data-t="replay"></span></span
+          ><span class="top-time" id="topTime"></span>
+        </div>
+      </div>
+      <section id="overviewPage">
+        <div class="kpis">
+          <div class="kpi">
+            <span class="stat-icon"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 8h16v8H4zM7 16V9m10 0v7M2 12h2m16 0h2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                /></svg
+            ></span>
+            <div>
+              <small data-t="motor"></small><b id="motor"></b
+              ><span class="sub" data-t="motorSub"></span>
+            </div>
+          </div>
+          <div class="kpi">
+            <span class="stat-icon"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 4 7 4v8l-7 4-7-4V8ZM5 8l7 4 7-4m-7 4v8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                /></svg
+            ></span>
+            <div>
+              <small data-t="sensor"></small><b id="sensor"></b
+              ><span class="sub" data-t="sensorSub"></span>
+            </div>
+          </div>
+          <div class="kpi">
+            <span class="stat-icon purple"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M7 4h10v7h-4v5h4v4H7v-4h4v-5H7z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                /></svg
+            ></span>
+            <div>
+              <small data-t="variantTitle"></small><b id="variantProcess"></b
+              ><span class="sub" id="variantDetail"></span>
+            </div>
+          </div>
+          <div class="kpi">
+            <span class="stat-icon warning"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3 22 20H2ZM12 8v5m0 3v1"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                /></svg
+            ></span>
+            <div>
+              <small data-t="marker"></small><b id="marker"></b
+              ><span class="sub" data-t="operatorSub"></span
+              ><span class="hidden" id="alarm"></span>
+            </div>
+          </div>
+        </div>
+        <section class="process-card" aria-label="Process flow">
+          <div class="process-head">
+            <div>
+              <span class="section-kicker" data-t="processKicker"></span>
+              <h2 data-t="processTitle"></h2>
+            </div>
+            <div class="process-tools">
+              <span class="process-badge" data-t="loopBadge"></span
+              ><button
+                class="flow-demo-btn"
+                data-action="playFlowDemo"
+                data-t="showFlow"
+              ></button
+              ><button
+                class="flow-demo-btn transfer-primary"
+                data-action="playFlowDemo"
+                data-value="transfer"
+                data-t="showTransfer"
+              ></button>
+            </div>
+          </div>
+          <div class="route-strip" id="route"></div>
+          <div
+            id="transferStages"
+            class="transfer-stages hidden"
+            aria-live="polite"
+          >
+            <span class="transfer-stage" data-stage="approach"
+              ><i>1</i><b data-t="approachStage"></b
+            ></span>
+            <span class="transfer-stage" data-stage="pick"
+              ><i>2</i><b data-t="pickStage"></b
+            ></span>
+            <span class="transfer-stage" data-stage="transfer"
+              ><i>3</i><b data-t="transferStage"></b
+            ></span>
+            <span class="transfer-stage" data-stage="place"
+              ><i>4</i><b data-t="placeStage"></b
+            ></span>
+            <span class="transfer-stage" data-stage="complete"
+              ><i>5</i><b data-t="exitStage"></b
+            ></span>
+          </div>
+          <div class="process-foot">
+            <span class="process-variant" id="variantFlow"></span
+            ><span
+              id="flowDemoStatus"
+              class="flow-demo-status"
+              aria-live="polite"
+            ></span
+            ><span class="scope-note" data-t="scopeNote"></span>
+          </div>
+        </section>
+        <div id="summaryBanner" class="alert-banner muted-banner">
+          <div id="summaryText"></div>
+          <button
+            data-action="go"
+            data-value="alarms"
+            data-t="openAlarms"
+          ></button>
+        </div>
+        <div class="layout">
+          <section class="card scene">
+            <div class="scenehead">
+              <div>
+                <h2 data-t="line"></h2>
+                <small class="sub" data-t="layout"></small>
+              </div>
+              <div class="view-switch">
+                <button
+                  id="three"
+                  data-action="changeView"
+                  data-value="three"
+                  data-t="three"
+                ></button>
+                <button
+                  id="iso"
+                  data-action="changeView"
+                  data-value="iso"
+                  data-t="iso"
+                ></button
+                ><button
+                  id="plan"
+                  data-action="changeView"
+                  data-value="plan"
+                  data-t="planview"
+                ></button>
+              </div>
+            </div>
+
+            <div class="controls">
+              <div class="controlrow">
+                <button id="play" data-action="toggle"></button
+                ><button
+                  id="prev"
+                  data-action="step"
+                  data-value="-1"
+                  aria-label="Previous"
+                >
+                  ◀</button
+                ><button
+                  id="next"
+                  data-action="step"
+                  data-value="1"
+                  aria-label="Next"
+                >
+                  ▶</button
+                ><select id="day" data-change="selectDay"></select
+                ><select id="speed">
+                  <option value="1">1×</option>
+                  <option value="3">3×</option>
+                  <option value="10">10×</option></select
+                ><button data-action="jump" data-t="nextAlert"></button>
+              </div>
+              <div class="timeline">
+                <input
+                  id="slider"
+                  type="range"
+                  min="0"
+                  value="0"
+                  data-input="choose"
+                  aria-label="Timeline"
+                /><span class="time" id="clock"></span>
+              </div>
+              <p class="sub" data-t="timelineNote"></p>
+            </div>
+            <div class="factory">
+              <div id="threeViewport" class="twin-viewport hidden">
+                <svg
+                  id="threeConnections"
+                  class="twin-connections"
+                  aria-hidden="true"
+                ></svg>
+                <div id="threeLabels" class="twin-labels"></div>
+                <div id="dockOverlay" class="dock-overlay">
+                  <span data-t="logicalDock"></span
+                  ><small data-t="untrackedDock"></small>
+                </div>
+                <div class="twin-overlay">
+                  <div class="twin-caption">
+                    <i></i><span data-t="twinHistorical"></span>
+                  </div>
+                  <div class="twin-tools">
+                    <button
+                      data-action="resetCamera"
+                      data-t="resetCamera"
+                    ></button>
+                    <button data-action="zoomIn" aria-label="Zoom in">
+                      ＋
+                    </button>
+                    <button data-action="zoomOut" aria-label="Zoom out">
+                      －
+                    </button>
+                  </div>
+                </div>
+                <div class="twin-help" data-t="cameraHelp"></div>
+              </div>
+              <div
+                id="webglInfo"
+                class="webgl-info hidden"
+                data-t="webglFallback"
+              ></div>
+              <svg
+                id="floor"
+                viewBox="0 0 1000 605"
+                role="img"
+                aria-label="EnAS line"
+              >
+                <defs>
+                  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#e9eff0" />
+                    <stop offset="1" stop-color="#a6b9bf" />
+                  </linearGradient>
+                  <linearGradient id="metal">
+                    <stop stop-color="#d2e0e4" />
+                    <stop offset=".48" stop-color="#aebdc6" />
+                    <stop offset="1" stop-color="#718f9f" />
+                  </linearGradient>
+                  <linearGradient id="roller">
+                    <stop stop-color="#5a7483" />
+                    <stop offset=".47" stop-color="#b6c8ce" />
+                    <stop offset="1" stop-color="#516e7e" />
+                  </linearGradient>
+                </defs>
+                <g id="objects"></g>
+              </svg>
+            </div>
+            <div class="legend">
+              <span><i class="dot green"></i><span data-t="on"></span></span
+              ><span><i class="dot"></i><span data-t="off"></span></span
+              ><span
+                ><i class="dot amber"></i><span data-t="candidate"></span></span
+              ><span>◆ <span data-t="partIcon"></span></span>
+            </div>
+          </section>
+          <aside class="aside">
+            <section class="card">
+              <span class="section-kicker" data-t="nowKicker"></span>
+              <h2 data-t="lineStatus"></h2>
+              <div class="alertbox" id="status"></div>
+              <div id="lineSummary"></div>
+              <button
+                class="viewbtn"
+                data-action="go"
+                data-value="alarms"
+                data-t="openAlarms"
+              ></button>
+            </section>
+            <section class="card">
+              <h2 data-t="selectedAsset"></h2>
+              <div class="side-intro" data-t="clickAsset"></div>
+              <div id="assetDetail" class="details"></div>
+            </section>
+          </aside>
+        </div>
+        <p class="overview-footer" data-t="footer"></p>
+      </section>
+      <section id="alarmsPage" class="hidden">
+        <div class="alarm-layout">
+          <section class="card">
+            <div class="alarm-head">
+              <div>
+                <h2 data-t="alarmLog"></h2>
+                <p class="sub" id="alarmTotal"></p>
+              </div>
+              <select id="alarmDay" data-change="selectDay"></select>
+            </div>
+            <div class="filterbar">
+              <button
+                id="filterAll"
+                data-action="filterAlarms"
+                data-value="all"
+                data-t="allAlarms"
+              ></button
+              ><button
+                id="filterMarked"
+                data-action="filterAlarms"
+                data-value="marked"
+                data-t="markedAlarms"
+              ></button
+              ><button
+                id="filterModel"
+                data-action="filterAlarms"
+                data-value="model"
+                data-t="modelOnly"
+              ></button>
+            </div>
+            <div class="alarm-column-head">
+              <span data-t="timeCol"></span><span data-t="eventCol"></span
+              ><span data-t="statusCol"></span>
+            </div>
+            <div id="alarmList" class="alarm-list"></div>
+            <p class="sub" data-t="alarmNote"></p>
+          </section>
+          <section class="card alarm-detail">
+            <h2 data-t="eventDetail"></h2>
+            <div id="alarmDetail"></div>
+            <button
+              id="investigate"
+              class="action"
+              data-action="investigate"
+              data-t="investigate"
+            ></button>
+            <div id="agentNote"></div>
+            <button
+              class="viewbtn"
+              data-action="go"
+              data-value="overview"
+              data-t="showFloor"
+            ></button>
+          </section>
+        </div>
+        <details class="technical">
+          <summary data-t="tech"></summary>
+          <div id="metrics"></div>
+          <p class="sub" data-t="method"></p>
+          <p>
+            <a
+              href="https://doi.org/10.5281/zenodo.4742256"
+              target="_blank"
+              rel="noopener"
+              >Ögmundsdóttir et al. (2021) · EnAS data · CC BY 4.0</a
+            >
+          </p>
+        </details>
+      </section>
+    </main>
+    <script id="dataset" type="application/json">
+      __DATA__
+    </script>
+    <script id="scene-vendor">
+      __VENDOR__;
+    </script>
+    <script>
+      __SCRIPT__;
+    </script>
+  </body>
+</html>
