@@ -10,9 +10,15 @@ A bilingual manufacturing operations dashboard that combines a real industrial a
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-087f73)](https://doi.org/10.5281/zenodo.4742256)
 ![Version](https://img.shields.io/badge/Release-1.6.1-155e75)
 
-[Quick start](#quick-start) · [Features](#features) · [Architecture](#architecture) · [Model evaluation](#model-evaluation) · [Türkçe kılavuz](docs/README_TR.md)
+[Product demo](#product-demo) · [Quick start](#quick-start) · [Features](#features) · [Architecture](#architecture) · [Model evaluation](#model-evaluation) · [Türkçe kılavuz](docs/README_TR.md)
 
-![FactoryTwin AI manufacturing control center](docs/assets/line-overview.png)
+## Product demo
+
+[![FactoryTwin AI product demonstration — watch the 28.5-second video](docs/assets/demo-preview.jpg)](https://dagaca.github.io/factorytwin-ai/assets/factorytwin-demo.mp4)
+
+[▶ Watch the demo video (28.5 s)](https://dagaca.github.io/factorytwin-ai/assets/factorytwin-demo.mp4) · [Open the interactive dashboard](https://dagaca.github.io/factorytwin-ai/)
+
+The video follows a product through barcode search, simulated robotic transfer and packaging, traceability, and an evidence-based anomaly investigation.
 
 ## Features
 
@@ -170,10 +176,10 @@ See [contributing](CONTRIBUTING.md), [changelog](CHANGELOG.md), and [design revi
 
 ## Limitations and responsible use
 
-This is a read-only portfolio proof of concept, not a live connection to a commercial factory or a certified industrial monitoring system. The 3D layout is illustrative. Operator annotations do not confirm physical failure causes; recommendations identify inspection points only. The API binds to loopback by default. No proprietary employer data, account credentials or model weights are included.
+This is a read-only industrial digital twin demonstrator, not a live connection to a commercial factory or a certified industrial monitoring system. The 3D layout is illustrative. Operator annotations do not confirm physical failure causes; recommendations identify inspection points only. The API binds to loopback by default. No proprietary employer data, account credentials or model weights are included.
 
 ## Attribution
 
 Ögmundsdóttir, G., Bejarano, R., Atmojo, U., Jhunjhunwala, P., Blech, J., & Vyatkin, V. (2021). *Operational data from industrial automation demonstrator EnAS* [Dataset]. Zenodo. [DOI: 10.5281/zenodo.4742256](https://doi.org/10.5281/zenodo.4742256). The dataset and original layout are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [third-party notices](THIRD_PARTY_NOTICES.md) for assets and upstream dependencies.
 
-Project source is published for portfolio review; no separate open-source software license is granted at present. Third-party materials retain their original licenses.
+Project source is publicly available for technical review; no separate open-source software license is granted at present. Third-party materials retain their original licenses.
