@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FactoryTwin AI · Operations</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-t="skip"></a>
+    <header class="top">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 40 40">
+            <path
+              d="M20 3 36 12 36 28 20 37 4 28 4 12Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M4 12 20 21 36 12M20 21V37M12 7 28 16V25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+        </div>
+        <div>
+          <b>FactoryTwin<span> AI</span></b
+          ><small>MANUFACTURING OPERATIONS</small>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="history"><i></i><span data-t="historical"></span></span
+        ><select id="language" aria-label="Language">
+          <option value="tr">TR · Türkçe</option>
+          <option value="en">EN · English</option>
+        </select>
+      </div>
+    </header>
+    <div class="app">
+      <aside class="side">
+        <div class="site">
+          <i></i>
+          <div>
+            <strong data-t="lineName"></strong><small data-t="siteName"></small>
+          </div>
+        </div>
+        <span class="navhead" data-t="operations"></span>
+        <nav aria-label="Operations">
+          <button class="nav active" data-page="overview">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"
+              /></svg
+            ><span data-t="overview"></span>
+          </button>
+          <button class="nav" data-page="production">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 20V10m6 10V5m6 15v-8m6 8V3" /></svg
+            ><span data-t="production"></span>
+          </button>
+          <button class="nav" data-page="trace">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 5v14m3-14v14m4-14v14m4-14v14m3-14v14m4-14v14" /></svg
+            ><span data-t="trace"></span>
+          </button>
+          <button class="nav" data-page="downtime">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 6v6l4 3" /></svg
+            ><span data-t="downtime"></span
+            ><span id="stopBadge" class="nav-count"></span>
+          </button>
+          <button class="nav" data-page="quality">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2 20 6v6c0 6-8 10-8 10S4 18 4 12V6zM8 12l3 3 5-6"
+              /></svg
+            ><span data-t="quality"></span>
+          </button>
+          <button class="nav" data-page="alarms">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3 22 20H2ZM12 8v5m0 3v1" /></svg
+            ><span data-t="alarms"></span
+            ><span id="alarmBadge" class="nav-count"></span>
+          </button>
+          <button id="openDocs" class="nav" data-page="about">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8" />
+            </svg>
+            <span data-t="docsTab"></span>
+          </button>
+        </nav>
+        <div class="side-bottom">
+          <div class="side-scope">
+            <b data-t="dataScope"></b><span data-t="scopeText"></span
+            ><a
+              href="https://doi.org/10.5281/zenodo.4742256"
+              target="_blank"
+              rel="noopener"
+              >EnAS · CC BY 4.0 ↗</a
+            >
+          </div>
+        </div>
+      </aside>
+      <main id="main-content" tabindex="-1">
+        <div class="page-top">
+          <div>
+            <div class="eyebrow" data-t="lineEyebrow"></div>
+            <h1 id="pageTitle"></h1>
+            <p id="pageSubtitle"></p>
+          </div>
+          <div class="search-wrap">
+            <label for="barcode" data-t="searchLabel"></label>
+            <form id="barcodeForm">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M3 5v14m3-14v14m4-14v14m4-14v14m3-14v14m4-14v14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                /></svg
+              ><input
+                id="barcode"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="FT202102020002"
+                aria-label="Barcode"
+              /><button
+                id="barcodeSubmit"
+                class="primary"
+                data-t="searchPlay"
+              ></button>
+            </form>
+            <div
+              id="searchResults"
+              class="search-results"
+              role="region"
+              aria-label="Search results"
+              hidden
+            ></div>
+            <span id="searchHint" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="controlbar card">
+          <div class="timegroup">
+            <span class="clock-label"
+              ><span id="runDot" class="run-dot"></span
+              ><span id="runText"></span></span
+            ><strong id="clock"></strong><small id="recordFreshness"></small>
+          </div>
+          <div class="control">
+            <label for="day" data-t="day"></label
+            ><select id="day"></select>
+          </div>
+          <div class="control">
+            <label data-t="shift"></label
+            ><span id="shiftNow" class="shift-pill"></span>
+          </div>
+          <div class="control">
+            <label for="speed" data-t="speed"></label
+            ><select id="speed">
+              <option value="1">1×</option>
+              <option value="5" selected>5×</option>
+              <option value="15">15×</option>
+              <option value="60">60×</option>
+            </select>
+          </div>
+          <div class="transport">
+            <button id="back" class="secondary" aria-label="Back 10 seconds">
+              −10s</button
+            ><button id="play" class="primary"></button
+            ><button
+              id="forward"
+              class="secondary"
+              aria-label="Forward 10 seconds"
+            >
+              +10s</button
+            ><button
+              id="normalFlow"
+              class="secondary"
+              data-t="normalFlow"
+            ></button>
+          </div>
+          <div class="slider-row">
+            <span id="startLabel"></span
+            ><input
+              type="range"
+              id="timeSlider"
+              step="100"
+              aria-label="Production timeline"
+            /><span id="endLabel"></span>
+          </div>
+        </div>
+        <div class="kpis">
+          <article>
+            <div class="kpi-label" data-t="outputQty"></div>
+            <strong id="kpiOutput"></strong><small data-t="simToday"></small>
+          </article>
+          <article>
+            <div class="kpi-label" data-t="goodQty"></div>
+            <strong id="kpiGood" class="green-text"></strong
+            ><small id="kpiYield"></small>
+          </article>
+          <article>
+            <div class="kpi-label" data-t="holdQty"></div>
+            <strong id="kpiHold" class="red"></strong
+            ><small data-t="simToday"></small>
+          </article>
+          <article>
+            <div class="kpi-label" data-t="wip"></div>
+            <strong id="kpiWip"></strong><small data-t="wipHelp"></small>
+          </article>
+          <article>
+            <div class="kpi-label" data-t="stoppedTime"></div>
+            <strong id="kpiStops" class="amber"></strong
+            ><small data-t="machineMinutes"></small>
+          </article>
+        </div>
+        <section class="page" id="overview">
+          <div class="workspace">
+            <article class="card twin">
+              <div class="cardhead">
+                <div>
+                  <h2 data-t="line"></h2>
+                  <p data-t="lineHelp"></p>
+                </div>
+                <div class="actions">
+                  <button
+                    class="secondary"
+                    id="overviewCamera"
+                    data-t="reset"
+                  ></button
+                  ><button
+                    class="secondary"
+                    id="robotCamera"
+                    data-t="robotCamera"
+                  ></button
+                  ><button
+                    class="secondary"
+                    id="packCamera"
+                    data-t="packCamera"
+                  ></button>
+                </div>
+              </div>
+              <div class="viewport" id="scene">
+                <div class="viewport-top">
+                  <span class="tag" data-t="realZone"></span
+                  ><span class="tag blue-tag" data-t="simZone"></span>
+                </div>
+                <div id="fallback" hidden data-t="fallback"></div>
+                <div class="viewport-bottom">
+                  <div id="stageText"></div>
+                  <span data-t="orbit"></span>
+                </div>
+              </div>
+              <div class="flow">
+                <div class="branch">
+                  <span data-t="recordedRoute"></span>
+                  <div id="realFlow"></div>
+                </div>
+                <div class="branch">
+                  <span data-t="extensionRoute"></span>
+                  <div id="syntheticFlow"></div>
+                </div>
+              </div>
+              <div class="legend">
+                <span
+                  ><i class="dot good"></i><span data-t="active"></span></span
+                ><span
+                  ><i class="dot simulated"></i
+                  ><span data-t="synthetic"></span></span
+                ><span
+                  ><i class="dot warn"></i><span data-t="review"></span></span
+                ><span
+                  ><i class="dot neutral"></i><span data-t="idle"></span
+                ></span>
+              </div>
+            </article>
+            <aside class="overview-aside">
+              <article class="card">
+                <div class="cardhead">
+                  <div>
+                    <h2 data-t="tracking"></h2>
+                    <p data-t="trackingHelp"></p>
+                  </div>
+                  <span id="trackMode" class="pill sim-pill"></span>
+                </div>
+                <div class="inspector-body">
+                  <strong class="barcode-text" id="trackedBarcode"></strong>
+                  <div class="idpair">
+                    <div>
+                      <small data-t="order"></small><b id="trackedOrder"></b>
+                    </div>
+                    <div>
+                      <small data-t="productType"></small
+                      ><b id="trackedType"></b>
+                    </div>
+                  </div>
+                  <div class="status-card">
+                    <span id="trackedStage"></span>
+                    <div class="progress"><i id="trackedProgress"></i></div>
+                    <small id="trackedDuration"></small>
+                  </div>
+                  <div id="trackSteps" class="steps"></div>
+                  <button
+                    id="openTrace"
+                    class="secondary full"
+                    data-t="openTrace"
+                  ></button>
+                </div>
+              </article>
+              <article class="card">
+                <div class="cardhead">
+                  <h2 data-t="equipmentStatus"></h2>
+                  <span class="pill" id="motorStatus"></span>
+                </div>
+                <div class="inspector-body" id="machineRows"></div>
+              </article>
+            </aside>
+          </div>
+          <div class="overview-bottom">
+            <article class="card">
+              <div class="cardhead">
+                <div>
+                  <h2 data-t="hourly"></h2>
+                  <p data-t="hourlyHelp"></p>
+                </div>
+                <span class="pill sim-pill" data-t="synthetic"></span>
+              </div>
+              <div id="overviewChart" class="chart"></div>
+            </article>
+            <article class="card">
+              <div class="cardhead">
+                <div>
+                  <h2 data-t="recentProducts"></h2>
+                  <p data-t="recentProductsHelp"></p>
+                </div>
+                <button
+                  class="link"
+                  id="openProduction"
+                  data-t="seeAll"
+                ></button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-t="barcode"></th>
+                      <th data-t="time"></th>
+                      <th data-t="result"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentProducts"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="card">
+              <div class="cardhead">
+                <h2 data-t="recentAlerts"></h2>
+                <button class="link" id="openAlerts" data-t="seeAll"></button>
+              </div>
+              <div id="recentAlerts" class="inspector-body"></div>
+            </article>
+          </div>
+        </section>
+        <section class="page" id="production" hidden>
+          <div class="grid-2">
+            <article class="card">
+              <div class="cardhead">
+                <div>
+                  <h2 data-t="hourly"></h2>
+                  <p data-t="hourlyHelp"></p>
+                </div>
+                <span class="pill sim-pill" data-t="synthetic"></span>
+              </div>
+              <div class="chart" id="productionChart"></div>
+            </article>
+            <article class="card">
+              <div class="cardhead">
+                <h2 data-t="shiftSummary"></h2>
+                <span class="pill" id="shiftLabel"></span>
+              </div>
+              <div class="inspector-body">
+                <div class="metric-pairs" id="shiftMetrics"></div>
+                <div class="notice" data-t="planNote"></div>
+              </div>
+            </article>
+          </div>
+          <article class="card section-space">
+            <div class="cardhead">
+              <div>
+                <h2 data-t="orders"></h2>
+                <p data-t="ordersHelp"></p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-t="order"></th>
+                    <th data-t="productType"></th>
+                    <th data-t="shift"></th>
+                    <th data-t="target"></th>
+                    <th data-t="started"></th>
+                    <th data-t="goodQty"></th>
+                    <th data-t="holdQty"></th>
+                    <th data-t="progressLabel"></th>
+                  </tr>
+                </thead>
+                <tbody id="orderRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="page" id="trace" hidden>
+          <div class="grid-2">
+            <article class="card">
+              <div class="cardhead">
+                <div>
+                  <h2 data-t="traceDetail"></h2>
+                  <p data-t="traceHelp"></p>
+                </div>
+                <button
+                  class="primary"
+                  id="replayProduct"
+                  data-t="replayProduct"
+                ></button>
+              </div>
+              <div id="traceInfo" class="inspector-body"></div>
+            </article>
+            <article class="card">
+              <div class="cardhead">
+                <h2 data-t="qualityChecks"></h2>
+                <span class="pill sim-pill" data-t="synthetic"></span>
+              </div>
+              <div class="inspector-body" id="traceQuality"></div>
+            </article>
+          </div>
+          <article class="card section-space">
+            <div class="cardhead">
+              <div>
+                <h2 data-t="gantt"></h2>
+                <p data-t="ganttHelp"></p>
+              </div>
+              <span id="cycleTime" class="tag"></span>
+            </div>
+            <div id="ganttBody"></div>
+          </article>
+          <article class="card section-space">
+            <div class="cardhead"><h2 data-t="events"></h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-t="time"></th>
+                    <th data-t="machine"></th>
+                    <th data-t="event"></th>
+                    <th data-t="origin"></th>
+                    <th data-t="result"></th>
+                  </tr>
+                </thead>
+                <tbody id="traceEventRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="page" id="downtime" hidden>
+          <div class="grid-2">
+            <article class="card">
+              <div class="cardhead">
+                <div>
+                  <h2 data-t="stopReasons"></h2>
+                  <p data-t="stopReasonsHelp"></p>
+                </div>
+                <span class="pill sim-pill" data-t="synthetic"></span>
+              </div>
+              <div class="chart" id="stopChart"></div>
+            </article>
+            <article class="card">
+              <div class="cardhead"><h2 data-t="stopSummary"></h2></div>
+              <div class="inspector-body">
+                <div class="metric-pairs" id="stopMetrics"></div>
+                <div class="notice" data-t="gapNotStop"></div>
+              </div>
+            </article>
+          </div>
+          <article class="card section-space">
+            <div class="cardhead"><h2 data-t="stopList"></h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-t="machine"></th>
+                    <th data-t="reason"></th>
+                    <th data-t="start"></th>
+                    <th data-t="end"></th>
+                    <th data-t="duration"></th>
+                    <th data-t="barcode"></th>
+                    <th data-t="state"></th>
+                  </tr>
+                </thead>
+                <tbody id="stopRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="page" id="quality" hidden>
+          <div class="grid-2">
+            <article class="card">
+              <div class="cardhead">
+                <div>
+                  <h2 data-t="qualitySummary"></h2>
+                  <p data-t="qualityHelp"></p>
+                </div>
+                <span class="pill sim-pill" data-t="synthetic"></span>
+              </div>
+              <div class="inspector-body" id="qualitySummary"></div>
+            </article>
+            <article class="card">
+              <div class="cardhead"><h2 data-t="holdReasons"></h2></div>
+              <div class="chart" id="qualityChart"></div>
+            </article>
+          </div>
+          <article class="card section-space">
+            <div class="cardhead">
+              <h2 data-t="qualityList"></h2>
+              <select id="qualityFilter">
+                <option value="all" data-t="all"></option>
+                <option value="hold" data-t="holdOnly"></option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-t="barcode"></th>
+                    <th data-t="time"></th>
+                    <th data-t="productType"></th>
+                    <th data-t="weight"></th>
+                    <th data-t="temperature"></th>
+                    <th data-t="labelRead"></th>
+                    <th data-t="result"></th>
+                  </tr>
+                </thead>
+                <tbody id="qualityRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="page" id="alarms" hidden>
+          <div class="workspace details">
+            <article class="card">
+              <div class="cardhead">
+                <div>
+                  <h2 data-t="alarmList"></h2>
+                  <p data-t="alarmHelp"></p>
+                </div>
+                <select id="filter">
+                  <option value="all" data-t="all"></option>
+                  <option value="real" data-t="real"></option>
+                  <option value="sim" data-t="sim"></option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-t="time"></th>
+                      <th data-t="origin"></th>
+                      <th data-t="machine"></th>
+                      <th data-t="finding"></th>
+                      <th data-t="barcode"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="alarmRows"></tbody>
+                </table>
+              </div>
+            </article>
+            <aside class="card">
+              <div class="cardhead"><h2 data-t="investigation"></h2></div>
+              <div class="inspector-body">
+                <div id="alarmDetail" class="notice"></div>
+                <button
+                  id="agent"
+                  class="primary full"
+                  data-t="agentRun"
+                ></button>
+                <div id="agentResult" class="brief" hidden></div>
+                <button
+                  id="alarmReplay"
+                  class="secondary full"
+                  data-t="alarmReplay"
+                ></button>
+              </div>
+            </aside>
+          </div>
+        </section>
+        <section class="page docs-page" id="about" hidden>
+          <div class="docs-layout">
+            <article class="docs-content">
+              <section class="docs-hero" id="docs-start">
+                <div class="docs-kicker">
+                  <span class="doc-chip">FACTORYTWIN AI</span
+                  ><span class="doc-chip version">v1.6.1</span
+                  ><span class="doc-chip" data-t="replayDemo"></span>
+                </div>
+                <h2 data-t="docsHero"></h2>
+                <p data-t="docsIntro"></p>
+                <div class="docs-stats" id="docsStats"></div>
+                <div class="docs-actions">
+                  <button
+                    class="primary"
+                    id="docsBack"
+                    data-t="docsBack"
+                  ></button
+                  ><a
+                    href="https://doi.org/10.5281/zenodo.4742256"
+                    target="_blank"
+                    rel="noopener"
+                    class="secondary"
+                    data-t="openSource"
+                  ></a>
+                </div>
+              </section>
+              <section class="doc-section" id="docs-data">
+                <div class="section-label">
+                  01 / <span data-t="docData"></span>
+                </div>
+                <h2 data-t="docDataTitle"></h2>
+                <p data-t="docDataLead"></p>
+                <div class="data-grid" id="dataCards"></div>
+                <div class="doc-callout">
+                  <span class="doc-icon">i</span>
+                  <div>
+                    <strong data-t="docProvenance"></strong>
+                    <p data-t="docProvenanceText"></p>
+                  </div>
+                </div>
+                <h3 data-t="docExamples"></h3>
+                <div class="data-grid" id="exampleCards"></div>
+              </section>
+              <section class="doc-section" id="docs-synthetic">
+                <div class="section-label">
+                  02 / <span data-t="docSynthetic"></span>
+                </div>
+                <h2 data-t="docSyntheticTitle"></h2>
+                <p data-t="docSyntheticLead"></p>
+                <div class="doc-pipeline" id="syntheticPipeline"></div>
+                <div class="doc-table-wrap">
+                  <table class="docs-table">
+                    <thead>
+                      <tr>
+                        <th data-t="docFile"></th>
+                        <th data-t="docRows"></th>
+                        <th data-t="docPurpose"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="dataFiles"></tbody>
+                  </table>
+                </div>
+                <p class="doc-footnote" data-t="docSourceNote"></p>
+              </section>
+              <section class="doc-section" id="docs-models">
+                <div class="section-label">
+                  03 / <span data-t="docModels"></span>
+                </div>
+                <h2 data-t="docModelsTitle"></h2>
+                <p data-t="docModelsLead"></p>
+                <div class="model-grid" id="docsModels"></div>
+                <div class="doc-callout warm">
+                  <span class="doc-icon">!</span>
+                  <div>
+                    <strong data-t="docModelCaution"></strong>
+                    <p data-t="modelNote"></p>
+                  </div>
+                </div>
+                <h3 data-t="docValidation"></h3>
+                <div id="validationSplit"></div>
+                <details class="doc-details">
+                  <summary data-t="docComparison"></summary>
+                  <div class="doc-table-wrap">
+                    <table class="docs-table">
+                      <thead>
+                        <tr>
+                          <th data-t="model"></th>
+                          <th data-t="origin"></th>
+                          <th data-t="precision"></th>
+                          <th data-t="recall"></th>
+                          <th data-t="f1"></th>
+                          <th data-t="docRole"></th>
+                        </tr>
+                      </thead>
+                      <tbody id="comparisonRows"></tbody>
+                    </table>
+                  </div>
+                </details>
+              </section>
+              <section class="doc-section" id="docs-agent">
+                <div class="section-label">
+                  04 / <span data-t="docAgent"></span>
+                </div>
+                <h2 data-t="docAgentTitle"></h2>
+                <p data-t="docAgentLead"></p>
+                <div class="doc-pipeline" id="agentPipeline"></div>
+                <div class="data-grid">
+                  <div class="doc-small-card">
+                    <h3 data-t="docOffline"></h3>
+                    <p data-t="docOfflineText"></p>
+                  </div>
+                  <div class="doc-small-card">
+                    <h3 data-t="docLocal"></h3>
+                    <p data-t="docLocalText"></p>
+                  </div>
+                </div>
+              </section>
+              <section class="doc-section" id="docs-install">
+                <div class="section-label">
+                  05 / <span data-t="docInstall"></span>
+                </div>
+                <h2 data-t="docInstallTitle"></h2>
+                <p data-t="docInstallLead"></p>
+                <div class="codepanel">
+                  <div>
+                    <span>Terminal · macOS</span
+                    ><button id="copyInstall" data-t="copy"></button>
+                  </div>
+                  <pre id="installCommands">
+cd ~/Downloads/factorytwin-professional
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+factorytwin serve</pre
+                  >
+                </div>
+                <p data-t="docLocalUrl"></p>
+                <a
+                  href="http://127.0.0.1:8501/hybrid"
+                  target="_blank"
+                  rel="noopener"
+                  class="local-link"
+                  >http://127.0.0.1:8501/hybrid</a
+                >
+                <h3 data-t="docRebuild"></h3>
+                <div class="codepanel">
+                  <div>
+                    <span>Terminal</span
+                    ><button id="copyBuild" data-t="copy"></button>
+                  </div>
+                  <pre id="buildCommands">
+factorytwin train
+factorytwin hybrid-simulate
+npm ci
+npm run build:hybrid
+factorytwin hybrid-build</pre
+                  >
+                </div>
+                <details class="doc-details">
+                  <summary data-t="localQwen"></summary>
+                  <p data-t="qwenSetup"></p>
+                  <div class="codepanel">
+                    <div>
+                      <span>Terminal</span
+                      ><button id="copyQwen" data-t="copy"></button>
+                    </div>
+                    <pre id="qwenCommands">
+python -m pip install -e '.[local-llm]'
+factorytwin download-model
+factorytwin serve --model-path models/qwen2.5-0.5b-instruct-q4_k_m.gguf</pre
+                    >
+                  </div>
+                </details>
+                <p data-t="docGithub"></p>
+              </section>
+            </article>
+            <aside class="docs-toc" aria-label="Documentation contents">
+              <div class="toc-title" data-t="docContents"></div>
+              <a href="#docs-start" data-t="docStart"></a
+              ><a href="#docs-data" data-t="docData"></a
+              ><a href="#docs-synthetic" data-t="docSynthetic"></a
+              ><a href="#docs-models" data-t="docModels"></a
+              ><a href="#docs-agent" data-t="docAgent"></a
+              ><a href="#docs-install" data-t="docInstall"></a>
+              <div class="toc-foot">
+                <span data-t="source"></span
+                ><a
+                  href="https://doi.org/10.5281/zenodo.4742256"
+                  target="_blank"
+                  rel="noopener"
+                  >EnAS · CC BY 4.0 ↗</a
+                >
+              </div>
+            </aside>
+          </div>
+        </section>
+        <footer>
+          <span data-t="footer"></span
+          ><a
+            href="https://doi.org/10.5281/zenodo.4742256"
+            target="_blank"
+            rel="noopener"
+            >EnAS · CC BY 4.0 ↗</a
+          >
+        </footer>
+      </main>
+    </div>
+    <script id="data" type="application/json">
+      /*DATA*/
+    </script>
+    <script>
+      /*SCENE*/
+    </script>
+    <script>
+      /*DOCS*/
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>
