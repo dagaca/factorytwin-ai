@@ -20,7 +20,7 @@ EnAS kaynağı 13 gün, 219.893 orijinal zaman damgalı kayıt. LS3→LS4→LS5�
 Sentetik Random Forest ve Isolation Forest ayrı tarih testinde değerlendirilmiştir. Sentetik anomali etiketi, planlanan arıza enjeksiyonudur; gerçek performans olarak yorumlanmaz. Model kalibrasyon eşiği yalnızca kalibrasyon verisinden gelir. Kalite kuralı modelden ayrıdır.
 
 ## Mac kurulumu
-GitHub deposunu klonlayın veya ZIP dosyasını açın. Önizleme için `docs/hybrid.html` açılır açılmaz arşiv akışı ilerler. Yerel Python ajanı için:
+Python 3.11–3.13 (önerilen: 3.12) ve Git ile yeni kurulum için şu komutları çalıştırın. Çalışma klasörünü siz seçebilirsiniz:
 ```bash
 git clone https://github.com/dagaca/factorytwin-ai.git
 cd factorytwin-ai
@@ -29,6 +29,8 @@ source .venv/bin/activate
 python -m pip install -e '.[dev]'
 factorytwin serve
 ```
+ZIP arşivini zaten indirdiyseniz arşivi açın, `pyproject.toml` dosyasının bulunduğu proje klasöründe terminal açın ve `python3 -m venv .venv` adımından başlayın; ilk iki komutu tekrar çalıştırmayın.
+
 Tarayıcı: **http://127.0.0.1:8501/hybrid**. Eski EnAS kaynak dashboard'ı / adresinde.
 Yerel Qwen:
 ```bash
@@ -46,7 +48,7 @@ factorytwin hybrid-build
 ```
 ## GitHub Pages
 
-Depo ayarlarından Pages → Deploy from a branch → main /docs seçilebilir. Statik demo Python veya Qwen çalıştırmaz; yerel ajan için yukarıdaki kurulum gerekir. Kaynak atfı korunmalıdır: https://doi.org/10.5281/zenodo.4742256 (CC BY 4.0).
+[Canlı demo](https://dagaca.github.io/factorytwin-ai/) mevcut GitHub deposunun main /docs dizininden yayımlanır. Yerel kurulum yapmak için yeni bir GitHub deposu oluşturmanız gerekmez. Statik demo Python veya Qwen çalıştırmaz; yerel ajan için yukarıdaki kurulum gerekir. Kaynak atfı korunmalıdır: https://doi.org/10.5281/zenodo.4742256 (CC BY 4.0).
 
 ## Dokümantasyon
 Operatör ekranındaki Docs sekmesi veya bağımsız `docs/documentation.html` sayfası gerçek/sentetik veri kaynaklarını, örnek kayıtları, model sonuçlarını, ajan akışını ve kurulum komutlarını gösterir. Yerel adres: http://127.0.0.1:8501/documentation. GitHub Pages üzerinde /documentation.html.

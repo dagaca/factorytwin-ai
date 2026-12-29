@@ -2578,7 +2578,8 @@ body.docs-mode .top-docs {
                     ><button id="copyInstall" data-t="copy"></button>
                   </div>
                   <pre id="installCommands">
-cd ~/Downloads/factorytwin-ai
+git clone https://github.com/dagaca/factorytwin-ai.git
+cd factorytwin-ai
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
@@ -2774,8 +2775,8 @@ const FactoryTwinDocs = (() => {
       "Run the project on your computer",
     ],
     docInstallLead: [
-      "ZIP arşivini aç. Python 3.11–3.13 ile aşağıdaki komutlar yerel ajan sunucusunu başlatır.",
-      "Extract the ZIP. With Python 3.11–3.13, these commands start the local investigation server.",
+      "Python 3.11–3.13 (önerilen 3.12) ile yeni kurulum için depoyu klonla. ZIP arşivini zaten açtıysan pyproject.toml dosyasının bulunduğu klasörde terminal aç ve python3 -m venv .venv adımından başla.",
+      "Clone the repository for a fresh setup with Python 3.11–3.13 (3.12 recommended). If you already extracted the ZIP, open a terminal in the folder containing pyproject.toml and start at python3 -m venv .venv.",
     ],
     copy: ["Kopyala", "Copy"],
     copied: ["Kopyalandı", "Copied"],
@@ -2785,8 +2786,8 @@ const FactoryTwinDocs = (() => {
     ],
     docRebuild: ["Veri ve arayüzü yeniden oluştur", "Rebuild data and UI"],
     docGithub: [
-      "GitHub Pages için docs/index.html yeterlidir; çevrimdışı 3D ve model sonuçları çalışır. Yerel ajan API'si Pages üzerinde çalışmaz. README ve docs/OPERATOR_TR.md bütün adımları içerir.",
-      "For GitHub Pages, docs/index.html provides the offline 3D replay and precomputed results. The local agent API does not run on Pages. README and docs/OPERATOR_TR.md include all steps.",
+      "GitHub Pages için docs/index.html yeterlidir; çevrimdışı 3D ve model sonuçları çalışır. Yerel ajan API'si Pages üzerinde çalışmaz. README ve docs/README_TR.md bütün adımları içerir.",
+      "For GitHub Pages, docs/index.html provides the offline 3D replay and precomputed results. The local agent API does not run on Pages. README and docs/README_TR.md include all steps.",
     ],
     docContents: ["Bu sayfada", "On this page"],
   };
